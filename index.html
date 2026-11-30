@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CF-560 | Screening LCA</title><style>*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#142d50;font:16px/1.5 system-ui}header{background:#142d50;color:white;padding:36px 5%}main{max-width:1100px;margin:auto;padding:24px}section{background:white;border:1px solid #dce5ee;border-radius:12px;padding:22px;margin-bottom:18px}h1,h2{line-height:1.2}h1{margin:8px 0}small{color:#64748b}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.kpi{background:#eef4f9;padding:16px;border-radius:8px}.kpi strong{display:block;font-size:26px}label{display:block;margin:10px 0}input[type=range]{width:100%;accent-color:#287c70}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:left;padding:9px;border-bottom:1px solid #e2e8f0}td:not(:first-child),th:not(:first-child){text-align:right}.bar{height:13px;border-radius:4px;background:#94a3b8;margin:4px 0}.eco{background:#269681}a{color:#245e98}button,select{font:inherit;padding:8px;border:1px solid #aebdcb;border-radius:6px;background:white;color:#142d50}.scroll{overflow-x:auto}footer{padding:16px}output{font-weight:bold;float:right}</style><header><small style="color:#cbd5e1">ENGINEERING PORTFOLIO / PROJECT 07</small><h1>Comparative LCA & Eco-design</h1><p>CF-560 industrial centrifugal fan · screening model · synthetic factors</p></header><main><section><h2>Equivalent ventilation service</h2><p>2 m³/s at 1,000 Pa for 90,000 hours over 15 years. Adjust the common operating hours and use-phase climate factor to explore alternative scenarios. Efficiency is a design assumption, not validated performance.</p><div class="grid"><div><label>Lifetime hours <output id="hoursV"></output><input id="hours" type="range" min="10000" max="120000" step="1000" value="90000"></label><label>Use electricity climate factor <output id="gridV"></output><input id="grid" type="range" min="0" max="0.6" step="0.005" value="0.05"></label></div><div><label>Conventional fan efficiency <output id="baseV"></output><input id="base" type="range" min="40" max="85" value="60"></label><label>Eco fan efficiency <output id="ecoV"></output><input id="eco" type="range" min="40" max="85" value="72"></label></div></div><button id="reset">Reset assumptions</button></section><section><h2>Lifecycle impact comparison</h2><label>Indicator <select id="indicator"><option value="0">Climate (kg CO₂e)</option><option value="1">Acidification (kg SO₂e, illustrative)</option><option value="2">Freshwater consumption (m³)</option></select></label><div class="grid" id="kpis"></div><p><small>Grey = conventional; green = eco-designed. Grid slider changes climate factor only; other electricity factors remain fixed.</small></p><div id="bars"></div><div class="scroll"><table><thead><tr><th>Lifecycle stage</th><th>Conventional</th><th>Eco-designed</th></tr></thead><tbody id="stages"></tbody></table></div></section><section><h2>Uncertainty analysis</h2><p>Fixed reference scenario: 5,000 paired Monte Carlo draws. These are assumption-driven percentiles, not empirical confidence intervals.</p><div class="grid" id="mc"></div><p>Efficiency distributions are deliberately non-overlapping in the sampled design scenarios, so the probability of improvement is conditional and optimistic.</p></section><section><h2>Design for circularity</h2><div class="scroll"><table><thead><tr><th>Proxy indicator</th><th>Conventional</th><th>Eco-designed</th></tr></thead><tbody><tr><td>Recycled steel input share</td><td>25%</td><td>64.9%</td></tr><tr><td>Product mass</td><td>62 kg</td><td>60 kg</td></tr><tr><td>Product recovery by mass</td><td>90.3%</td><td>95%</td></tr><tr><td>Replacement part mass</td><td>8 kg</td><td>4 kg</td></tr></tbody></table></div><p>Cut-off modelling: recovered materials carry treatment impacts; no avoided virgin material credit is awarded. No certified circularity score claimed.</p></section><section><h2>Technical files</h2><p><a href="inventory.csv">Inventory CSV</a> · <a href="factors.csv">Factor register</a> · <a href="ecodesign.csv">Eco-design action plan</a> · <a href="analysis.py">Python model</a> · <a href="metrics.json">Results JSON</a> · <a href="README.md">Methodology</a></p><p>Method references: <a href="https://www.iso.org/standard/37456.html">ISO 14040</a>, <a href="https://www.iso.org/standard/38498.html">ISO 14044</a>. Not an ISO-compliant comparative assertion, verified LCA or PEF study.</p></section></main><script>
+const data={
+  "baseline": {
+    "stages": {
+      "Materials": [
+        173.0,
+        0.7000000000000001,
+        1.71
+      ],
+      "Manufacturing": [
+        4.58,
+        0.0194,
+        0.123
+      ],
+      "Distribution": [
+        9.5,
+        0.047,
+        0.047
+      ],
+      "Use": [
+        16666.666666666668,
+        66.66666666666667,
+        500.0
+      ],
+      "Maintenance": [
+        24.0,
+        0.096,
+        0.24
+      ],
+      "End of life": [
+        11.219999999999999,
+        0.05159999999999999,
+        0.166
+      ]
+    },
+    "totals": [
+      16888.966666666667,
+      67.58066666666667,
+      502.286
+    ]
+  },
+  "eco": {
+    "stages": {
+      "Materials": [
+        141.6,
+        0.5960000000000001,
+        1.516
+      ],
+      "Manufacturing": [
+        4.18,
+        0.0178,
+        0.111
+      ],
+      "Distribution": [
+        8.43,
+        0.0425,
+        0.036699999999999997
+      ],
+      "Use": [
+        13586.95652173913,
+        54.34782608695652,
+        407.6086956521739
+      ],
+      "Maintenance": [
+        12.0,
+        0.048,
+        0.12
+      ],
+      "End of life": [
+        9.34,
+        0.0442,
+        0.14400000000000002
+      ]
+    },
+    "totals": [
+      13762.50652173913,
+      55.09632608695652,
+      409.5363956521739
+    ]
+  },
+  "reduction_pct": [
+    18.511849816709947,
+    18.47324271198393,
+    18.465496619023046
+  ],
+  "uncertainty": {
+    "runs": 5000,
+    "p05": 11.379527067741268,
+    "median": 17.45964301082695,
+    "p95": 22.806283520216063,
+    "fraction_positive": 1.0
+  },
+  "sensitivity": [
+    {
+      "grid": 0.02,
+      "baseline": 6888.966666666666,
+      "eco": 5610.332608695652
+    },
+    {
+      "grid": 0.05,
+      "baseline": 16888.966666666667,
+      "eco": 13762.50652173913
+    },
+    {
+      "grid": 0.1,
+      "baseline": 33555.63333333334,
+      "eco": 27349.46304347826
+    },
+    {
+      "grid": 0.2,
+      "baseline": 66888.96666666667,
+      "eco": 54523.37608695652
+    },
+    {
+      "grid": 0.4,
+      "baseline": 133555.63333333333,
+      "eco": 108871.20217391304
+    }
+  ]
+};const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-GB',{maximumFractionDigits:2});
+function calc(s){const rows=structuredClone(data[s].stages),h=+$('hours').value,g=+$('grid').value,e=+$(s==='baseline'?'base':'eco').value/100,energy=2*h/e/(s==='baseline'?.9:.92);rows.Use=[energy*g,energy*.0002,energy*.0015];return {rows,energy};}
+function render(){const b=calc('baseline'),e=calc('eco'),i=+$('indicator').value;for(const id of ['hours','grid','base','eco'])$(id+'V').textContent=fmt(+$(id).value)+(id==='base'||id==='eco'?'%':id==='grid'?' kg CO₂e/kWh':' h');const total=x=>Object.values(x.rows).reduce((a,v)=>a+v[i],0),bt=total(b),et=total(e),max=Math.max(...Object.values(b.rows).map(v=>v[i]),...Object.values(e.rows).map(v=>v[i]));$('kpis').innerHTML=[['Conventional',fmt(bt)],['Eco-designed',fmt(et)],['Impact reduction',fmt(100*(1-et/bt))+'%'],['Lifetime electricity saved',fmt(b.energy-e.energy)+' kWh']].map(([n,v])=>`<div class="kpi">${n}<strong>${v}</strong></div>`).join('');$('bars').innerHTML=Object.keys(b.rows).map(k=>`<p>${k}: ${fmt(b.rows[k][i])} / ${fmt(e.rows[k][i])}</p><div class="bar" style="width:${100*b.rows[k][i]/max}%"></div><div class="bar eco" style="width:${100*e.rows[k][i]/max}%"></div>`).join('');$('stages').innerHTML=Object.keys(b.rows).map(k=>`<tr><td>${k}</td><td>${fmt(b.rows[k][i])}</td><td>${fmt(e.rows[k][i])}</td></tr>`).join('');}
+for(const id of ['hours','grid','base','eco','indicator'])$(id).addEventListener('input',render);$('reset').onclick=()=>{for(const [k,v] of Object.entries({hours:90000,grid:.05,base:60,eco:72,indicator:0}))$(k).value=v;render()};$('mc').innerHTML=[['5th percentile',data.uncertainty.p05],['Median',data.uncertainty.median],['95th percentile',data.uncertainty.p95]].map(([k,v])=>`<div class="kpi">${k}<strong>${fmt(v)}%</strong></div>`).join('');render();</script></html>

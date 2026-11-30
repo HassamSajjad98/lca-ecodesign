@@ -1,0 +1,16 @@
+stage,item,factor,baseline,eco
+Materials,Primary steel input,steel_primary,45,20
+Materials,Recycled steel input,steel_recycled,15,37
+Materials,Motor copper,copper,4,4.5
+Materials,Motor aluminium,aluminium,5,5.5
+Materials,Polymers,polymer,2,2
+Manufacturing,Factory electricity,factory_electricity,70,62
+Distribution,Road freight,road,70,67
+Distribution,Packaging,packaging,4,3
+Use,Operating electricity calculated dynamically,use_electricity,0,0
+Maintenance,Replacement components,mixed_spares,8,4
+End of life,Recovered material treatment,recycling_treatment,56,57
+End of life,Unrecovered material disposal,disposal,6,3
+Manufacturing,Steel offcut recovery,recycling_treatment,9,9
+End of life,Discarded replacement parts,disposal,8,4
+End of life,Packaging disposal,disposal,4,3

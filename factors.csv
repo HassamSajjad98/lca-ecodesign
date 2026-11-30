@@ -1,0 +1,13 @@
+id,unit,climate,acidification,water,provenance
+steel_primary,kg,2.2,0.008,0.018,Illustrative screening factor
+steel_recycled,kg,0.8,0.003,0.008,Illustrative screening factor
+copper,kg,4,0.025,0.07,Illustrative screening factor
+aluminium,kg,8,0.035,0.09,Illustrative screening factor
+polymer,kg,3,0.01,0.025,Illustrative screening factor
+factory_electricity,kWh,0.05,0.0002,0.0015,Illustrative screening factor
+use_electricity,kWh,0.05,0.0002,0.0015,Illustrative screening factor
+road,tkm,0.09,0.0005,0.0001,Illustrative screening factor
+packaging,kg,0.8,0.003,0.01,Illustrative screening factor
+mixed_spares,kg,3,0.012,0.03,Illustrative screening factor
+recycling_treatment,kg,0.12,0.0006,0.002,Illustrative screening factor
+disposal,kg,0.25,0.001,0.003,Illustrative screening factor

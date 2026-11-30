@@ -1,0 +1,7 @@
+strategy,baseline,eco,validation
+Recycled steel input share,25%,64.9%,Supplier material declaration and PCF
+Steel offcut recovery,9 kg,9 kg,Mass balance and waste records
+Product material mass,62 kg,60 kg,Full assembly CAD and weighing
+Replacement components over life,8 kg,4 kg,Maintenance and reliability testing
+Motor interface,Conventional,Modular concept,Disassembly time and service access
+Fan efficiency,60%,72%,Validated fan curve and performance tests
